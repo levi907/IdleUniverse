@@ -1,0 +1,883 @@
+/* IdleUniverse - Dark Fantasy Mobile Idle RPG */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --bg-dark: #0a0a12;
+    --bg-panel: #12121f;
+    --bg-card: #1a1a2e;
+    --bg-hover: #252540;
+    --text-primary: #e0e0e0;
+    --text-secondary: #8888aa;
+    --gold-color: #ffd700;
+    --gem-color: #00ccff;
+    --hp-green: #44cc44;
+    --hp-red: #cc4444;
+    --enemy-hp: #cc3333;
+    --common-color: #888899;
+    --rare-color: #4488ff;
+    --epic-color: #aa44ff;
+    --legendary-color: #ffaa00;
+    --mythical-color: #ff3355;
+    --btn-primary: #3355aa;
+    --btn-hover: #4466cc;
+    --btn-attack: #cc3333;
+    --btn-attack-hover: #ee4444;
+    --border-color: #2a2a44;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#game-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    max-width: 480px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Header */
+#header {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.stat-icon { font-size: 16px; }
+
+#gold-display { color: var(--gold-color); }
+#gems-display { color: var(--gem-color); }
+#dps-display { color: var(--text-secondary); font-size: 12px; }
+
+/* Stage Info */
+#stage-info {
+    text-align: center;
+    padding: 6px;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+#zone-name {
+    font-size: 11px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+#stage-number {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#boss-timer {
+    color: var(--btn-attack);
+    font-weight: bold;
+    font-size: 14px;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Combat Area */
+#combat-area {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 15px 10px;
+    min-height: 200px;
+    background: linear-gradient(180deg, #0d1117 0%, #161b22 100%);
+    position: relative;
+    flex-shrink: 0;
+}
+
+#player-side, #enemy-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 40%;
+}
+
+#player-sprite, #enemy-sprite {
+    width: 100px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#player-sprite svg, #enemy-sprite svg {
+    width: 100%;
+    height: 100%;
+}
+
+#player-name, #enemy-name {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+#player-level, #enemy-level {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+#vs-indicator {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--btn-attack);
+    text-shadow: 0 0 10px rgba(204, 51, 51, 0.5);
+}
+
+/* HP Bars */
+.hp-bar {
+    width: 100%;
+    height: 16px;
+    background: #222;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #444;
+}
+
+.hp-fill {
+    height: 100%;
+    border-radius: 8px;
+    transition: width 0.2s ease;
+}
+
+.player-hp { background: linear-gradient(90deg, #22aa44, #44dd66); }
+.enemy-hp { background: linear-gradient(90deg, #cc2222, #ee4444); }
+
+.hp-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px #000;
+    white-space: nowrap;
+}
+
+/* Damage Numbers */
+#damage-numbers {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.damage-num {
+    position: absolute;
+    font-weight: bold;
+    font-size: 18px;
+    color: #ffdd44;
+    text-shadow: 1px 1px 2px #000;
+    animation: floatUp 1s ease-out forwards;
+    pointer-events: none;
+}
+
+.damage-num.crit {
+    font-size: 24px;
+    color: #ff4444;
+}
+
+.damage-num.heal {
+    color: #44ff44;
+}
+
+@keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-60px); }
+}
+
+/* Action Bar */
+#action-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px;
+    background: var(--bg-panel);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+#tap-attack-btn {
+    width: 140px;
+    height: 50px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--btn-attack), #aa2222);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    box-shadow: 0 4px 12px rgba(204, 51, 51, 0.4);
+    transition: transform 0.1s;
+}
+
+#tap-attack-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 6px rgba(204, 51, 51, 0.4);
+}
+
+#auto-combat-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+
+.toggle-switch input { display: none; }
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #333;
+    border-radius: 24px;
+    transition: 0.3s;
+}
+
+.toggle-slider::before {
+    content: '';
+    position: absolute;
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: #888;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background: var(--btn-primary);
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+    transform: translateX(20px);
+    background: white;
+}
+
+/* Loot Notification */
+#loot-notification {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    z-index: 100;
+    animation: slideDown 0.3s ease-out;
+    text-align: center;
+    max-width: 90%;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translate(-50%, -20px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.loot-common { background: rgba(136,136,153,0.9); border: 2px solid var(--common-color); }
+.loot-rare { background: rgba(34,68,170,0.9); border: 2px solid var(--rare-color); }
+.loot-epic { background: rgba(120,30,180,0.9); border: 2px solid var(--epic-color); }
+.loot-legendary { background: rgba(170,120,0,0.9); border: 2px solid var(--legendary-color); }
+.loot-mythical { background: rgba(170,20,50,0.9); border: 2px solid var(--mythical-color); box-shadow: 0 0 20px rgba(255,51,85,0.5); }
+
+/* Offline Popup */
+#offline-popup {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+}
+
+#offline-content {
+    background: var(--bg-card);
+    border: 2px solid var(--gold-color);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    max-width: 80%;
+}
+
+#offline-content h3 {
+    color: var(--gold-color);
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+#offline-content p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+#offline-close-btn {
+    margin-top: 16px;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 8px;
+    background: var(--gold-color);
+    color: #000;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Tab Content */
+#tab-content {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+.tab-panel {
+    display: none;
+    height: 100%;
+    overflow: hidden;
+}
+
+.tab-panel.active { display: flex; flex-direction: column; }
+
+.panel-scroll {
+    overflow-y: auto;
+    padding: 12px;
+    flex: 1;
+    -webkit-overflow-scrolling: touch;
+}
+
+.panel-scroll h3 {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 12px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.panel-scroll h3:first-child { margin-top: 0; }
+
+/* Hero Stats Grid */
+#hero-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.hero-stat-card {
+    background: var(--bg-card);
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.hero-stat-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.hero-stat-value {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.hero-stat-bonus {
+    font-size: 11px;
+    color: #44cc44;
+}
+
+.hero-level-btn {
+    grid-column: 1 / -1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--btn-primary);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hero-level-btn:disabled {
+    background: #333;
+    color: #666;
+}
+
+.hero-level-btn .cost {
+    color: var(--gold-color);
+    font-size: 12px;
+}
+
+/* Equipment Slots */
+#equipment-slots {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+}
+
+.equip-slot {
+    background: var(--bg-card);
+    border: 2px dashed #333;
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.equip-slot:active { border-color: var(--btn-primary); }
+
+.equip-slot.filled { border-style: solid; }
+.equip-slot.rarity-common { border-color: var(--common-color); }
+.equip-slot.rarity-rare { border-color: var(--rare-color); }
+.equip-slot.rarity-epic { border-color: var(--epic-color); }
+.equip-slot.rarity-legendary { border-color: var(--legendary-color); }
+.equip-slot.rarity-mythical { border-color: var(--mythical-color); box-shadow: 0 0 8px rgba(255,51,85,0.3); }
+
+.equip-slot-label {
+    font-size: 10px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.equip-slot-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.equip-slot-name {
+    font-size: 10px;
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+/* Inventory */
+#inventory-filters {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background: var(--btn-primary);
+    color: white;
+    border-color: var(--btn-primary);
+}
+
+#inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.inv-item {
+    background: var(--bg-card);
+    border: 2px solid #333;
+    border-radius: 8px;
+    padding: 6px;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-height: 70px;
+    transition: border-color 0.2s;
+}
+
+.inv-item:active { transform: scale(0.95); }
+.inv-item.rarity-common { border-color: var(--common-color); }
+.inv-item.rarity-rare { border-color: var(--rare-color); }
+.inv-item.rarity-epic { border-color: var(--epic-color); }
+.inv-item.rarity-legendary { border-color: var(--legendary-color); }
+.inv-item.rarity-mythical { border-color: var(--mythical-color); box-shadow: 0 0 8px rgba(255,51,85,0.3); }
+
+.inv-item.equipped::after {
+    content: 'E';
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: 9px;
+    color: #44ff44;
+    font-weight: bold;
+}
+
+.inv-item { position: relative; }
+
+.inv-item-icon {
+    width: 36px;
+    height: 36px;
+}
+
+.inv-item-name {
+    font-size: 9px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+/* Shop */
+.shop-item {
+    background: var(--bg-card);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.shop-item-info h4 {
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+
+.shop-item-info p {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.shop-item-info .shop-level {
+    font-size: 10px;
+    color: var(--gem-color);
+}
+
+.shop-buy-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background: var(--btn-primary);
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.shop-buy-btn:disabled {
+    background: #333;
+    color: #666;
+}
+
+/* Prestige */
+#prestige-info {
+    text-align: center;
+    padding: 20px;
+    background: var(--bg-card);
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+#prestige-info h3 {
+    border: none;
+    color: var(--mythical-color);
+    font-size: 18px;
+}
+
+.prestige-currency {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--mythical-color);
+    margin: 8px 0;
+}
+
+.prestige-earn-info {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin: 4px 0;
+}
+
+#rebirth-btn {
+    margin-top: 12px;
+    padding: 12px 30px;
+    border: 2px solid var(--mythical-color);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--mythical-color);
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#rebirth-btn:hover, #rebirth-btn:active {
+    background: var(--mythical-color);
+    color: white;
+}
+
+#rebirth-btn:disabled {
+    border-color: #444;
+    color: #444;
+}
+
+.prestige-upgrade {
+    background: var(--bg-card);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.prestige-upgrade-info h4 {
+    font-size: 13px;
+    margin-bottom: 2px;
+}
+
+.prestige-upgrade-info p {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.prestige-upgrade-info .p-level {
+    font-size: 10px;
+    color: var(--mythical-color);
+}
+
+.prestige-buy-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background: rgba(255,51,85,0.2);
+    color: var(--mythical-color);
+    border: 1px solid var(--mythical-color);
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.prestige-buy-btn:disabled {
+    background: #222;
+    border-color: #444;
+    color: #444;
+}
+
+/* Item Popup */
+#item-popup {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 150;
+}
+
+#item-popup-content {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 85%;
+    width: 320px;
+    position: relative;
+    text-align: center;
+}
+
+#item-popup-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+#item-popup-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 12px;
+}
+
+#item-popup-name {
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+#item-popup-source {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+#item-popup-rarity {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 2px 12px;
+    border-radius: 12px;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+#item-popup-stats {
+    text-align: left;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+#item-popup-stats .stat-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.stat-line .stat-val { color: #44cc44; font-weight: bold; }
+
+#item-popup-lore {
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-style: italic;
+    margin-bottom: 12px;
+}
+
+#item-popup-equip {
+    padding: 10px 30px;
+    border: none;
+    border-radius: 8px;
+    background: var(--btn-primary);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#item-popup-equip.unequip-btn {
+    background: #663333;
+}
+
+/* Tab Bar */
+#tab-bar {
+    display: flex;
+    background: var(--bg-panel);
+    border-top: 1px solid var(--border-color);
+    flex-shrink: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px 0;
+    border: none;
+    background: none;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    border-top: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.tab-btn.active {
+    color: var(--text-primary);
+    border-top-color: var(--btn-primary);
+}
+
+/* Hidden utility */
+.hidden { display: none !important; }
+
+/* Rarity text colors */
+.text-common { color: var(--common-color); }
+.text-rare { color: var(--rare-color); }
+.text-epic { color: var(--epic-color); }
+.text-legendary { color: var(--legendary-color); }
+.text-mythical { color: var(--mythical-color); }
+
+/* Scrollbar */
+.panel-scroll::-webkit-scrollbar { width: 4px; }
+.panel-scroll::-webkit-scrollbar-track { background: transparent; }
+.panel-scroll::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+
+/* Boss styling */
+.boss-enemy #enemy-sprite { animation: bossGlow 2s infinite; }
+@keyframes bossGlow {
+    0%, 100% { filter: drop-shadow(0 0 5px rgba(255,170,0,0.5)); }
+    50% { filter: drop-shadow(0 0 15px rgba(255,170,0,0.8)); }
+}
+
+/* Enemy hit flash */
+.enemy-hit #enemy-sprite { animation: hitFlash 0.15s; }
+@keyframes hitFlash {
+    0% { filter: brightness(3); }
+    100% { filter: brightness(1); }
+}
