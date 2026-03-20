@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>IdleUniverse - Idle Fantasy RPG</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Header Stats Bar -->
+        <div id="header">
+            <div class="stat-item">
+                <span class="stat-icon">&#x1F4B0;</span>
+                <span id="gold-display">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">&#x1F48E;</span>
+                <span id="gems-display">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">&#x2694;</span>
+                <span id="dps-display">0 DPS</span>
+            </div>
+        </div>
+
+        <!-- Stage Info -->
+        <div id="stage-info">
+            <div id="zone-name">Forest</div>
+            <div id="stage-number">Stage 1</div>
+            <div id="boss-timer" class="hidden"></div>
+        </div>
+
+        <!-- Combat Area -->
+        <div id="combat-area">
+            <div id="player-side">
+                <div id="player-hp-bar" class="hp-bar">
+                    <div id="player-hp-fill" class="hp-fill player-hp"></div>
+                    <span id="player-hp-text" class="hp-text"></span>
+                </div>
+                <div id="player-sprite"></div>
+                <div id="player-name">Warrior</div>
+                <div id="player-level">Lv. 1</div>
+            </div>
+            <div id="vs-indicator">VS</div>
+            <div id="enemy-side">
+                <div id="enemy-hp-bar" class="hp-bar">
+                    <div id="enemy-hp-fill" class="hp-fill enemy-hp"></div>
+                    <span id="enemy-hp-text" class="hp-text"></span>
+                </div>
+                <div id="enemy-sprite"></div>
+                <div id="enemy-name">Slime</div>
+                <div id="enemy-level">Lv. 1</div>
+            </div>
+            <div id="damage-numbers"></div>
+        </div>
+
+        <!-- Action Bar -->
+        <div id="action-bar">
+            <button id="tap-attack-btn">ATTACK!</button>
+            <div id="auto-combat-toggle">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="auto-combat-checkbox">
+                    <span class="toggle-slider"></span>
+                </label>
+                <span>Auto</span>
+            </div>
+        </div>
+
+        <!-- Loot Notification -->
+        <div id="loot-notification" class="hidden"></div>
+        <!-- Offline Progress Popup -->
+        <div id="offline-popup" class="hidden">
+            <div id="offline-content">
+                <h3>Welcome Back!</h3>
+                <p id="offline-time"></p>
+                <p id="offline-earnings"></p>
+                <button id="offline-close-btn">Collect</button>
+            </div>
+        </div>
+
+        <!-- Tab Content Areas -->
+        <div id="tab-content">
+            <!-- Hero Tab -->
+            <div id="hero-tab" class="tab-panel active">
+                <div class="panel-scroll">
+                    <h3>Hero Stats</h3>
+                    <div id="hero-stats-grid"></div>
+                    <h3>Equipment</h3>
+                    <div id="equipment-slots"></div>
+                </div>
+            </div>
+            <!-- Items Tab -->
+            <div id="items-tab" class="tab-panel">
+                <div class="panel-scroll">
+                    <div id="inventory-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="weapon">Weapons</button>
+                        <button class="filter-btn" data-filter="armor">Armor</button>
+                        <button class="filter-btn" data-filter="accessory">Acc</button>
+                    </div>
+                    <div id="inventory-grid"></div>
+                </div>
+            </div>
+            <!-- Shop Tab -->
+            <div id="shop-tab" class="tab-panel">
+                <div class="panel-scroll">
+                    <h3>Upgrades</h3>
+                    <div id="shop-upgrades"></div>
+                </div>
+            </div>
+            <!-- Prestige Tab -->
+            <div id="prestige-tab" class="tab-panel">
+                <div class="panel-scroll">
+                    <div id="prestige-info"></div>
+                    <div id="prestige-upgrades"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Tab Bar -->
+        <div id="tab-bar">
+            <button class="tab-btn active" data-tab="hero-tab">Hero</button>
+            <button class="tab-btn" data-tab="items-tab">Items</button>
+            <button class="tab-btn" data-tab="shop-tab">Shop</button>
+            <button class="tab-btn" data-tab="prestige-tab">Prestige</button>
+        </div>
+
+        <!-- Item Detail Popup -->
+        <div id="item-popup" class="hidden">
+            <div id="item-popup-content">
+                <button id="item-popup-close">&times;</button>
+                <div id="item-popup-icon"></div>
+                <h3 id="item-popup-name"></h3>
+                <div id="item-popup-source"></div>
+                <div id="item-popup-rarity"></div>
+                <div id="item-popup-stats"></div>
+                <div id="item-popup-lore"></div>
+                <button id="item-popup-equip">Equip</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/items.js"></script>
+    <script src="js/art.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/enemies.js"></script>
+    <script src="js/stages.js"></script>
+    <script src="js/combat.js"></script>
+    <script src="js/prestige.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
