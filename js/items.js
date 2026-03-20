@@ -1,141 +1,203 @@
-/* Item Database - IdleUniverse */
+/* Item Database - IdleUniverse
+   Iconic items from video games, anime, mythology, literature, D&D, movies, and comics */
 const ItemDB = {
     items: [
-        // === COMMON WEAPONS ===
-        { id: 'w_wooden_sword', name: 'Wooden Sword', slot: 'weapon', rarity: 'common', levelReq: 1, artKey: 'sword', source: 'Forest Drop', stats: { atk: 3 }, lore: 'A simple training sword.' },
-        { id: 'w_rusty_blade', name: 'Rusty Blade', slot: 'weapon', rarity: 'common', levelReq: 3, artKey: 'sword', source: 'Forest Drop', stats: { atk: 5 }, lore: 'Dull but functional.' },
-        { id: 'w_iron_dagger', name: 'Iron Dagger', slot: 'weapon', rarity: 'common', levelReq: 5, artKey: 'dagger', source: 'Forest Drop', stats: { atk: 7, spd: 0.1 }, lore: 'Quick and light.' },
-        { id: 'w_stone_mace', name: 'Stone Mace', slot: 'weapon', rarity: 'common', levelReq: 8, artKey: 'mace', source: 'Cavern Drop', stats: { atk: 10 }, lore: 'Heavy stone on a stick.' },
-        { id: 'w_bone_club', name: 'Bone Club', slot: 'weapon', rarity: 'common', levelReq: 10, artKey: 'mace', source: 'Skeleton Drop', stats: { atk: 12 }, lore: 'Made from fallen foes.' },
-        { id: 'w_bronze_axe', name: 'Bronze Axe', slot: 'weapon', rarity: 'common', levelReq: 12, artKey: 'axe', source: 'Forest Drop', stats: { atk: 15 }, lore: 'Standard issue for woodcutters.' },
-        { id: 'w_short_spear', name: 'Short Spear', slot: 'weapon', rarity: 'common', levelReq: 15, artKey: 'spear', source: 'Goblin Drop', stats: { atk: 18, critRate: 0.01 }, lore: 'Goblin craftsmanship.' },
+        // =====================================================================
+        // COMMON WEAPONS — Starter & recognizable early-game iconic gear
+        // =====================================================================
+        { id: 'w_kokiri_sword', name: 'Kokiri Sword', slot: 'weapon', rarity: 'common', levelReq: 1, artKey: 'sword', source: 'Forest Drop', stats: { atk: 3 }, lore: 'A small blade from a forest village. Perfect for a young hero.' },
+        { id: 'w_iron_shortsword', name: 'Iron Shortsword', slot: 'weapon', rarity: 'common', levelReq: 3, artKey: 'sword', source: 'Forest Drop', stats: { atk: 5 }, lore: 'Every adventure has to start somewhere.' },
+        { id: 'w_hidden_blade', name: 'Hidden Blade', slot: 'weapon', rarity: 'common', levelReq: 5, artKey: 'dagger', source: 'Cave Drop', stats: { atk: 7, spd: 0.1 }, lore: 'Nothing is true, everything is permitted.' },
+        { id: 'w_club_of_herc', name: 'Wooden Club', slot: 'weapon', rarity: 'common', levelReq: 8, artKey: 'mace', source: 'Forest Drop', stats: { atk: 10 }, lore: 'A hero\'s first weapon is often the simplest.' },
+        { id: 'w_broken_straight', name: 'Broken Straight Sword', slot: 'weapon', rarity: 'common', levelReq: 10, artKey: 'sword', source: 'Skeleton Drop', stats: { atk: 12 }, lore: 'Shattered but still sharp. An Undead\'s keepsake.' },
+        { id: 'w_hand_axe', name: 'Handaxe', slot: 'weapon', rarity: 'common', levelReq: 12, artKey: 'axe', source: 'Forest Drop', stats: { atk: 15 }, lore: 'A simple weapon. Proficiency not required.' },
+        { id: 'w_kunai', name: 'Kunai', slot: 'weapon', rarity: 'common', levelReq: 15, artKey: 'dagger', source: 'Goblin Drop', stats: { atk: 18, critRate: 0.01 }, lore: 'A throwing blade favored by shinobi of the Leaf.' },
 
-        // === RARE WEAPONS ===
-        { id: 'w_steel_longsword', name: 'Steel Longsword', slot: 'weapon', rarity: 'rare', levelReq: 20, artKey: 'sword', source: 'Orc Drop', stats: { atk: 30, critRate: 0.02 }, lore: 'Forged by human smiths.' },
-        { id: 'w_frozen_blade', name: 'Frozen Blade', slot: 'weapon', rarity: 'rare', levelReq: 25, artKey: 'sword', source: 'Elemental Drop', stats: { atk: 35, magic: 10 }, lore: 'Cold to the touch, colder to the enemy.' },
-        { id: 'w_shadow_knife', name: 'Shadow Knife', slot: 'weapon', rarity: 'rare', levelReq: 28, artKey: 'dagger', source: 'Wraith Drop', stats: { atk: 25, spd: 0.2, critRate: 0.03 }, lore: 'Slips between the folds of reality.' },
-        { id: 'w_war_hammer', name: 'War Hammer', slot: 'weapon', rarity: 'rare', levelReq: 30, artKey: 'mace', source: 'Golem Drop', stats: { atk: 45, critDmg: 0.15 }, lore: 'Shatters stone and bone alike.' },
-        { id: 'w_flame_staff', name: 'Flame Staff', slot: 'weapon', rarity: 'rare', levelReq: 32, artKey: 'staff', source: 'Elemental Drop', stats: { atk: 20, magic: 30 }, lore: 'Channels the primal flame.' },
-        { id: 'w_serpent_fang', name: 'Serpent Fang', slot: 'weapon', rarity: 'rare', levelReq: 35, artKey: 'dagger', source: 'Cave Drop', stats: { atk: 32, spd: 0.15, critRate: 0.04 }, lore: 'Venomous and swift.' },
+        // =====================================================================
+        // RARE WEAPONS — Mid-tier iconic weapons
+        // =====================================================================
+        { id: 'w_master_sword', name: 'Master Sword', slot: 'weapon', rarity: 'rare', levelReq: 20, artKey: 'sword', source: 'Divine Drop', stats: { atk: 30, critRate: 0.02 }, lore: 'The blade of evil\'s bane, pulled from a sacred pedestal.' },
+        { id: 'w_frostmourne', name: 'Frostmourne', slot: 'weapon', rarity: 'rare', levelReq: 25, artKey: 'sword', source: 'Cave Drop', stats: { atk: 35, magic: 10 }, lore: 'Whomsoever takes up this blade shall wield power eternal.' },
+        { id: 'w_vorpal_blade', name: 'Vorpal Blade', slot: 'weapon', rarity: 'rare', levelReq: 28, artKey: 'dagger', source: 'Chaos Drop', stats: { atk: 25, spd: 0.2, critRate: 0.03 }, lore: 'One, two! One, two! And through and through!' },
+        { id: 'w_mjolnir', name: 'Mjolnir', slot: 'weapon', rarity: 'rare', levelReq: 30, artKey: 'mace', source: 'Sky Drop', stats: { atk: 45, critDmg: 0.15 }, lore: 'Whosoever holds this hammer, if they be worthy...' },
+        { id: 'w_gandalf_staff', name: 'Wizard Staff', slot: 'weapon', rarity: 'rare', levelReq: 32, artKey: 'staff', source: 'Elemental Drop', stats: { atk: 20, magic: 30 }, lore: 'You shall not pass! A staff of white and grey.' },
+        { id: 'w_orcrist', name: 'Orcrist', slot: 'weapon', rarity: 'rare', levelReq: 35, artKey: 'sword', source: 'Cave Drop', stats: { atk: 32, spd: 0.15, critRate: 0.04 }, lore: 'The Goblin-cleaver. It glows blue when orcs are near.' },
 
-        // === EPIC WEAPONS ===
-        { id: 'w_dragon_blade', name: 'Dragonbone Blade', slot: 'weapon', rarity: 'epic', levelReq: 50, artKey: 'sword', source: 'Dragon Drop', stats: { atk: 80, critRate: 0.05, critDmg: 0.2 }, lore: 'Carved from ancient dragon bone.' },
-        { id: 'w_void_scythe', name: 'Void Scythe', slot: 'weapon', rarity: 'epic', levelReq: 55, artKey: 'axe', source: 'Void Drop', stats: { atk: 90, magic: 25 }, lore: 'Tears reality where it strikes.' },
-        { id: 'w_storm_glaive', name: 'Storm Glaive', slot: 'weapon', rarity: 'epic', levelReq: 60, artKey: 'spear', source: 'Sky Drop', stats: { atk: 75, spd: 0.25, critRate: 0.04 }, lore: 'Lightning dances along its edge.' },
-        { id: 'w_crystal_wand', name: 'Crystal Wand', slot: 'weapon', rarity: 'epic', levelReq: 65, artKey: 'staff', source: 'Cave Drop', stats: { atk: 40, magic: 70, critDmg: 0.3 }, lore: 'Pure crystallized mana.' },
-        { id: 'w_titan_cleaver', name: 'Titan Cleaver', slot: 'weapon', rarity: 'epic', levelReq: 70, artKey: 'axe', source: 'Titan Drop', stats: { atk: 120, critDmg: 0.25 }, lore: 'Too heavy for mortal hands... almost.' },
-        { id: 'w_phantom_bow', name: 'Phantom Bow', slot: 'weapon', rarity: 'epic', levelReq: 75, artKey: 'bow', source: 'Wraith Drop', stats: { atk: 85, spd: 0.3, critRate: 0.06 }, lore: 'Its arrows pass through walls.' },
+        // =====================================================================
+        // EPIC WEAPONS — Powerful iconic weapons
+        // =====================================================================
+        { id: 'w_buster_sword', name: 'Buster Sword', slot: 'weapon', rarity: 'epic', levelReq: 50, artKey: 'sword', source: 'Titan Drop', stats: { atk: 80, critRate: 0.05, critDmg: 0.2 }, lore: 'A massive blade wielded by a SOLDIER, First Class.' },
+        { id: 'w_leviathan_axe', name: 'Leviathan Axe', slot: 'weapon', rarity: 'epic', levelReq: 55, artKey: 'axe', source: 'Volcano Drop', stats: { atk: 90, magic: 25 }, lore: 'Forged by dwarven brothers. It always returns to the hand.' },
+        { id: 'w_gungnir', name: 'Gungnir', slot: 'weapon', rarity: 'epic', levelReq: 60, artKey: 'spear', source: 'Sky Drop', stats: { atk: 75, spd: 0.25, critRate: 0.04 }, lore: 'The spear of the Allfather. It never misses its mark.' },
+        { id: 'w_elder_wand', name: 'Elder Wand', slot: 'weapon', rarity: 'epic', levelReq: 65, artKey: 'staff', source: 'Divine Drop', stats: { atk: 40, magic: 70, critDmg: 0.3 }, lore: 'The Deathstick. Most powerful wand ever made.' },
+        { id: 'w_dragonslayer', name: 'Dragonslayer', slot: 'weapon', rarity: 'epic', levelReq: 70, artKey: 'axe', source: 'Dragon Drop', stats: { atk: 120, critDmg: 0.25 }, lore: 'Too big, too thick, too heavy. It was more like a slab of iron.' },
+        { id: 'w_elven_bow', name: 'Bow of Galadhrim', slot: 'weapon', rarity: 'epic', levelReq: 75, artKey: 'bow', source: 'Forest Drop', stats: { atk: 85, spd: 0.3, critRate: 0.06 }, lore: 'Gift of the Lady of Light. Deadly and graceful.' },
 
-        // === LEGENDARY WEAPONS ===
-        { id: 'w_excalibur', name: 'Excalibur', slot: 'weapon', rarity: 'legendary', levelReq: 100, artKey: 'sword', source: 'Divine Drop', stats: { atk: 200, critRate: 0.08, critDmg: 0.4, magic: 50 }, special: 'Holy damage', lore: 'The blade of kings, blessed by divine light.' },
-        { id: 'w_maelstrom', name: 'Maelstrom', slot: 'weapon', rarity: 'legendary', levelReq: 110, artKey: 'staff', source: 'Chaos Drop', stats: { atk: 100, magic: 180, critDmg: 0.5 }, special: 'Chaos magic', lore: 'The eye of the eternal storm.' },
-        { id: 'w_godslayer', name: 'Godslayer Axe', slot: 'weapon', rarity: 'legendary', levelReq: 120, artKey: 'axe', source: 'Infinity Drop', stats: { atk: 280, critDmg: 0.6 }, special: 'Armor pierce', lore: 'Even gods fear its edge.' },
-        { id: 'w_twin_fangs', name: 'Twin Fangs', slot: 'weapon', rarity: 'legendary', levelReq: 130, artKey: 'dagger', source: 'Demon Drop', stats: { atk: 160, spd: 0.5, critRate: 0.10, critDmg: 0.3 }, special: 'Double strike', lore: 'Two blades, one lethal dance.' },
+        // =====================================================================
+        // LEGENDARY WEAPONS — Endgame iconic weapons
+        // =====================================================================
+        { id: 'w_excalibur', name: 'Excalibur', slot: 'weapon', rarity: 'legendary', levelReq: 100, artKey: 'sword', source: 'Divine Drop', stats: { atk: 200, critRate: 0.08, critDmg: 0.4, magic: 50 }, special: 'Holy damage', lore: 'The Sword in the Stone, blade of the Once and Future King.' },
+        { id: 'w_masamune', name: 'Masamune', slot: 'weapon', rarity: 'legendary', levelReq: 110, artKey: 'sword', source: 'Chaos Drop', stats: { atk: 220, spd: 0.35, critRate: 0.10 }, special: 'Flash strike', lore: 'The impossibly long odachi of a silver-haired nemesis.' },
+        { id: 'w_stormbreaker', name: 'Stormbreaker', slot: 'weapon', rarity: 'legendary', levelReq: 120, artKey: 'axe', source: 'Infinity Drop', stats: { atk: 280, critDmg: 0.6 }, special: 'Bifrost summon', lore: 'A king\'s weapon. Forged in the heart of a dying star.' },
+        { id: 'w_ea_blade', name: 'Ea, Sword of Rupture', slot: 'weapon', rarity: 'legendary', levelReq: 130, artKey: 'sword', source: 'Celestial Drop', stats: { atk: 260, magic: 80, critDmg: 0.5 }, special: 'Enuma Elish', lore: 'The oldest Noble Phantasm. It sundered the world from heaven.' },
 
-        // === MYTHICAL WEAPONS ===
-        { id: 'w_ragnarok', name: 'Ragnarok', slot: 'weapon', rarity: 'mythical', levelReq: 200, artKey: 'sword', source: 'Infinity Drop', stats: { atk: 500, critRate: 0.12, critDmg: 0.8, magic: 100, spd: 0.3 }, special: 'World Ender', lore: 'The final sword, forged at the end of days.' },
-        { id: 'w_eternity_staff', name: 'Staff of Eternity', slot: 'weapon', rarity: 'mythical', levelReq: 220, artKey: 'staff', source: 'Celestial Drop', stats: { atk: 200, magic: 400, critDmg: 1.0, spd: 0.2 }, special: 'Time warp', lore: 'Commands the flow of time itself.' },
+        // =====================================================================
+        // MYTHICAL WEAPONS — Ultimate iconic weapons
+        // =====================================================================
+        { id: 'w_zangetsu', name: 'Tensa Zangetsu', slot: 'weapon', rarity: 'mythical', levelReq: 200, artKey: 'sword', source: 'Infinity Drop', stats: { atk: 500, critRate: 0.12, critDmg: 0.8, magic: 100, spd: 0.3 }, special: 'Getsuga Tensho', lore: 'The true form of the moon-slayer. Bankai.' },
+        { id: 'w_infinity_gauntlet', name: 'Infinity Gauntlet', slot: 'weapon', rarity: 'mythical', levelReq: 220, artKey: 'mace', source: 'Celestial Drop', stats: { atk: 200, magic: 400, critDmg: 1.0, spd: 0.2 }, special: 'Snap', lore: 'With all six stones, a snap of the fingers could reshape reality.' },
+        { id: 'w_keyblade', name: 'Kingdom Key', slot: 'weapon', rarity: 'mythical', levelReq: 240, artKey: 'sword', source: 'Divine Drop', stats: { atk: 400, magic: 200, critRate: 0.10, hp: 200 }, special: 'Unlock', lore: 'The weapon that locks and unlocks all worlds.' },
 
-        // === COMMON SHIELDS ===
-        { id: 's_wooden_shield', name: 'Wooden Shield', slot: 'shield', rarity: 'common', levelReq: 1, artKey: 'shield', source: 'Forest Drop', stats: { def: 3 }, lore: 'Basic protection.' },
-        { id: 's_iron_buckler', name: 'Iron Buckler', slot: 'shield', rarity: 'common', levelReq: 5, artKey: 'shield', source: 'Forest Drop', stats: { def: 6 }, lore: 'Small but sturdy.' },
-        { id: 's_bone_shield', name: 'Bone Shield', slot: 'shield', rarity: 'common', levelReq: 10, artKey: 'shield', source: 'Skeleton Drop', stats: { def: 10, hp: 15 }, lore: 'Assembled from skeletal remains.' },
+        // =====================================================================
+        // COMMON SHIELDS
+        // =====================================================================
+        { id: 's_pot_lid', name: 'Pot Lid', slot: 'shield', rarity: 'common', levelReq: 1, artKey: 'shield', source: 'Forest Drop', stats: { def: 3 }, lore: 'A cooking pot lid. Surprisingly effective in a pinch.' },
+        { id: 's_deku_shield', name: 'Deku Shield', slot: 'shield', rarity: 'common', levelReq: 5, artKey: 'shield', source: 'Forest Drop', stats: { def: 6 }, lore: 'Made of wood from the Great Deku Tree. Flammable.' },
+        { id: 's_round_shield', name: 'Round Shield', slot: 'shield', rarity: 'common', levelReq: 10, artKey: 'shield', source: 'Skeleton Drop', stats: { def: 10, hp: 15 }, lore: 'Standard issue for Roman legionnaires and dungeon crawlers.' },
 
-        // === RARE SHIELDS ===
-        { id: 's_steel_shield', name: 'Steel Kite Shield', slot: 'shield', rarity: 'rare', levelReq: 20, artKey: 'shield', source: 'Orc Drop', stats: { def: 20, hp: 30 }, lore: 'Standard military issue.' },
-        { id: 's_crystal_ward', name: 'Crystal Ward', slot: 'shield', rarity: 'rare', levelReq: 30, artKey: 'shield', source: 'Cave Drop', stats: { def: 25, magic: 15, hp: 20 }, lore: 'Refracts hostile magic.' },
+        // =====================================================================
+        // RARE SHIELDS
+        // =====================================================================
+        { id: 's_hylian_shield', name: 'Hylian Shield', slot: 'shield', rarity: 'rare', levelReq: 20, artKey: 'shield', source: 'Divine Drop', stats: { def: 20, hp: 30 }, lore: 'The legendary shield of Hyrule. Nigh indestructible.' },
+        { id: 's_vibranium', name: 'Vibranium Shield', slot: 'shield', rarity: 'rare', levelReq: 30, artKey: 'shield', source: 'Sky Drop', stats: { def: 25, hp: 20, atk: 10 }, lore: 'I can do this all day. It always comes back.' },
 
-        // === EPIC SHIELDS ===
-        { id: 's_dragon_aegis', name: 'Dragon Aegis', slot: 'shield', rarity: 'epic', levelReq: 50, artKey: 'shield', source: 'Dragon Drop', stats: { def: 50, hp: 80 }, lore: 'Scaled in dragonhide.' },
-        { id: 's_void_barrier', name: 'Void Barrier', slot: 'shield', rarity: 'epic', levelReq: 65, artKey: 'shield', source: 'Void Drop', stats: { def: 60, hp: 60, magic: 20 }, lore: 'Absorbs attacks into nothingness.' },
+        // =====================================================================
+        // EPIC SHIELDS
+        // =====================================================================
+        { id: 's_aegis_athena', name: 'Aegis of Athena', slot: 'shield', rarity: 'epic', levelReq: 50, artKey: 'shield', source: 'Divine Drop', stats: { def: 50, hp: 80 }, lore: 'The shield of the goddess of wisdom. Bearing the head of Medusa.' },
+        { id: 's_mirror_shield', name: 'Mirror Shield', slot: 'shield', rarity: 'epic', levelReq: 65, artKey: 'shield', source: 'Celestial Drop', stats: { def: 60, hp: 60, magic: 20 }, lore: 'Reflects curses and beams of light back upon the caster.' },
 
-        // === LEGENDARY SHIELDS ===
-        { id: 's_aegis_divine', name: 'Aegis of Divinity', slot: 'shield', rarity: 'legendary', levelReq: 100, artKey: 'shield', source: 'Divine Drop', stats: { def: 120, hp: 200, magic: 40 }, special: 'Divine block', lore: 'The gods themselves once bore this shield.' },
+        // =====================================================================
+        // LEGENDARY SHIELDS
+        // =====================================================================
+        { id: 's_captain_shield', name: 'Captain\'s Shield', slot: 'shield', rarity: 'legendary', levelReq: 100, artKey: 'shield', source: 'Sky Drop', stats: { def: 120, hp: 200, atk: 40 }, special: 'Shield throw', lore: 'Vibranium alloy. The sentinel of liberty carries it into every battle.' },
 
-        // === MYTHICAL SHIELDS ===
-        { id: 's_infinity_wall', name: 'Infinity Wall', slot: 'shield', rarity: 'mythical', levelReq: 200, artKey: 'shield', source: 'Infinity Drop', stats: { def: 300, hp: 500, magic: 80 }, special: 'Absolute defense', lore: 'An impenetrable barrier from beyond the rift.' },
+        // =====================================================================
+        // MYTHICAL SHIELDS
+        // =====================================================================
+        { id: 's_rho_aias', name: 'Rho Aias', slot: 'shield', rarity: 'mythical', levelReq: 200, artKey: 'shield', source: 'Infinity Drop', stats: { def: 300, hp: 500, magic: 80 }, special: 'Seven rings', lore: 'The Seven Rings that Cover the Fiery Heavens. An absolute barrier.' },
 
-        // === COMMON ARMOR ===
-        { id: 'a_cloth_tunic', name: 'Cloth Tunic', slot: 'armor', rarity: 'common', levelReq: 1, artKey: 'armor', source: 'Forest Drop', stats: { def: 2, hp: 10 }, lore: 'Better than nothing.' },
-        { id: 'a_leather_vest', name: 'Leather Vest', slot: 'armor', rarity: 'common', levelReq: 5, artKey: 'armor', source: 'Forest Drop', stats: { def: 4, hp: 20 }, lore: 'Tanned hide armor.' },
-        { id: 'a_chain_mail', name: 'Chain Mail', slot: 'armor', rarity: 'common', levelReq: 10, artKey: 'armor', source: 'Skeleton Drop', stats: { def: 8, hp: 30 }, lore: 'Interlocking metal rings.' },
-        { id: 'a_iron_plate', name: 'Iron Plate', slot: 'armor', rarity: 'common', levelReq: 15, artKey: 'armor', source: 'Orc Drop', stats: { def: 12, hp: 40 }, lore: 'Heavy but protective.' },
+        // =====================================================================
+        // COMMON ARMOR
+        // =====================================================================
+        { id: 'a_green_tunic', name: 'Green Tunic', slot: 'armor', rarity: 'common', levelReq: 1, artKey: 'armor', source: 'Forest Drop', stats: { def: 2, hp: 10 }, lore: 'The garb of the Hero of Time. Surprisingly breathable.' },
+        { id: 'a_vault_suit', name: 'Vault Suit', slot: 'armor', rarity: 'common', levelReq: 5, artKey: 'armor', source: 'Cave Drop', stats: { def: 4, hp: 20 }, lore: 'Standard Vault-Tec issue. Number 111 stitched on the back.' },
+        { id: 'a_leather_armor', name: 'Leather Armor', slot: 'armor', rarity: 'common', levelReq: 10, artKey: 'armor', source: 'Forest Drop', stats: { def: 8, hp: 30 }, lore: 'The breastplate is made of stiffened leather. AC 11.' },
+        { id: 'a_iron_armor', name: 'Iron Armor', slot: 'armor', rarity: 'common', levelReq: 15, artKey: 'armor', source: 'Cave Drop', stats: { def: 12, hp: 40 }, lore: 'Solid iron plates. The bread and butter of Skyrim guards.' },
 
-        // === RARE ARMOR ===
-        { id: 'a_mithril_mail', name: 'Mithril Mail', slot: 'armor', rarity: 'rare', levelReq: 20, artKey: 'armor', source: 'Cave Drop', stats: { def: 22, hp: 60, spd: 0.05 }, lore: 'Light as silk, strong as steel.' },
-        { id: 'a_shadow_cloak', name: 'Shadow Cloak', slot: 'armor', rarity: 'rare', levelReq: 30, artKey: 'armor', source: 'Wraith Drop', stats: { def: 18, hp: 40, critRate: 0.03, spd: 0.1 }, lore: 'Woven from living shadows.' },
-        { id: 'a_flame_plate', name: 'Flame Plate', slot: 'armor', rarity: 'rare', levelReq: 35, artKey: 'armor', source: 'Volcano Drop', stats: { def: 28, hp: 70, atk: 10 }, lore: 'Forged in volcanic fire.' },
+        // =====================================================================
+        // RARE ARMOR
+        // =====================================================================
+        { id: 'a_mithril_coat', name: 'Mithril Coat', slot: 'armor', rarity: 'rare', levelReq: 20, artKey: 'armor', source: 'Cave Drop', stats: { def: 22, hp: 60, spd: 0.05 }, lore: 'A gift from Thorin. Light as a feather, hard as dragon scales.' },
+        { id: 'a_dark_brotherhood', name: 'Dark Brotherhood Armor', slot: 'armor', rarity: 'rare', levelReq: 30, artKey: 'armor', source: 'Wraith Drop', stats: { def: 18, hp: 40, critRate: 0.03, spd: 0.1 }, lore: 'We know. The handprint marks you as family.' },
+        { id: 'a_saiyan_armor', name: 'Saiyan Battle Armor', slot: 'armor', rarity: 'rare', levelReq: 35, artKey: 'armor', source: 'Volcano Drop', stats: { def: 28, hp: 70, atk: 10 }, lore: 'Standard Frieza Force armor. Stretches to fit any power level.' },
 
-        // === EPIC ARMOR ===
-        { id: 'a_dragon_scale', name: 'Dragon Scale Armor', slot: 'armor', rarity: 'epic', levelReq: 50, artKey: 'armor', source: 'Dragon Drop', stats: { def: 55, hp: 120, atk: 15 }, lore: 'Impervious to flame and fang.' },
-        { id: 'a_celestial_robe', name: 'Celestial Robe', slot: 'armor', rarity: 'epic', levelReq: 60, artKey: 'armor', source: 'Celestial Drop', stats: { def: 35, hp: 80, magic: 50 }, lore: 'Woven from starlight threads.' },
-        { id: 'a_titan_plate', name: 'Titan Plate', slot: 'armor', rarity: 'epic', levelReq: 70, artKey: 'armor', source: 'Titan Drop', stats: { def: 75, hp: 180 }, lore: 'Armor of the ancient colossi.' },
+        // =====================================================================
+        // EPIC ARMOR
+        // =====================================================================
+        { id: 'a_daedric_plate', name: 'Daedric Armor', slot: 'armor', rarity: 'epic', levelReq: 50, artKey: 'armor', source: 'Demon Drop', stats: { def: 55, hp: 120, atk: 15 }, lore: 'Forged with the hearts of Daedra. Fearsome to behold.' },
+        { id: 'a_saint_cloth', name: 'Gold Cloth', slot: 'armor', rarity: 'epic', levelReq: 60, artKey: 'armor', source: 'Celestial Drop', stats: { def: 35, hp: 80, magic: 50 }, lore: 'Cloth of the Gold Saints, blessed by Athena herself.' },
+        { id: 'a_power_armor', name: 'T-60 Power Armor', slot: 'armor', rarity: 'epic', levelReq: 70, artKey: 'armor', source: 'Titan Drop', stats: { def: 75, hp: 180 }, lore: 'Pre-war military hardware. Ad Victoriam, soldier.' },
 
-        // === LEGENDARY ARMOR ===
-        { id: 'a_godforge', name: 'Godforge Plate', slot: 'armor', rarity: 'legendary', levelReq: 100, artKey: 'armor', source: 'Divine Drop', stats: { def: 140, hp: 350, atk: 30, magic: 30 }, special: 'Divine protection', lore: 'Hammered on the anvil of creation.' },
-        { id: 'a_chaos_weave', name: 'Chaosweave Robe', slot: 'armor', rarity: 'legendary', levelReq: 120, artKey: 'armor', source: 'Chaos Drop', stats: { def: 80, hp: 200, magic: 120, critDmg: 0.3 }, special: 'Chaos aura', lore: 'Reality bends around its wearer.' },
+        // =====================================================================
+        // LEGENDARY ARMOR
+        // =====================================================================
+        { id: 'a_berserker_armor', name: 'Berserker Armor', slot: 'armor', rarity: 'legendary', levelReq: 100, artKey: 'armor', source: 'Demon Drop', stats: { def: 140, hp: 350, atk: 30, critDmg: 0.3 }, special: 'Pain suppression', lore: 'The cursed armor of the Black Swordsman. It devours its wearer.' },
+        { id: 'a_adamantine', name: 'Adamantine Plate', slot: 'armor', rarity: 'legendary', levelReq: 120, artKey: 'armor', source: 'Divine Drop', stats: { def: 160, hp: 300, magic: 40 }, special: 'Crit immunity', lore: 'The hardest metal in the Realms. Critical hits simply bounce off.' },
 
-        // === MYTHICAL ARMOR ===
-        { id: 'a_eternity_mail', name: 'Eternity Mail', slot: 'armor', rarity: 'mythical', levelReq: 200, artKey: 'armor', source: 'Infinity Drop', stats: { def: 350, hp: 800, atk: 60, magic: 60, spd: 0.15 }, special: 'Immortal aura', lore: 'Armor that exists outside of time.' },
+        // =====================================================================
+        // MYTHICAL ARMOR
+        // =====================================================================
+        { id: 'a_golden_fleece', name: 'Golden Fleece', slot: 'armor', rarity: 'mythical', levelReq: 200, artKey: 'armor', source: 'Infinity Drop', stats: { def: 350, hp: 800, atk: 60, magic: 60, spd: 0.15 }, special: 'Regeneration', lore: 'Sought by Jason and the Argonauts. Heals all wounds.' },
 
-        // === COMMON HELMETS ===
-        { id: 'h_leather_cap', name: 'Leather Cap', slot: 'helmet', rarity: 'common', levelReq: 1, artKey: 'helmet', source: 'Forest Drop', stats: { def: 1, hp: 5 }, lore: 'Simple head protection.' },
-        { id: 'h_iron_helm', name: 'Iron Helm', slot: 'helmet', rarity: 'common', levelReq: 8, artKey: 'helmet', source: 'Cave Drop', stats: { def: 4, hp: 15 }, lore: 'Heavy iron headgear.' },
-        { id: 'h_bone_mask', name: 'Bone Mask', slot: 'helmet', rarity: 'common', levelReq: 12, artKey: 'helmet', source: 'Skeleton Drop', stats: { def: 5, hp: 20 }, lore: 'Intimidating to look at.' },
+        // =====================================================================
+        // COMMON HELMETS
+        // =====================================================================
+        { id: 'h_leather_cap', name: 'Leather Cap', slot: 'helmet', rarity: 'common', levelReq: 1, artKey: 'helmet', source: 'Forest Drop', stats: { def: 1, hp: 5 }, lore: 'Simple protection for simple folk.' },
+        { id: 'h_iron_helm', name: 'Iron Helmet', slot: 'helmet', rarity: 'common', levelReq: 8, artKey: 'helmet', source: 'Cave Drop', stats: { def: 4, hp: 15 }, lore: 'I used to be an adventurer like you...' },
+        { id: 'h_straw_hat', name: 'Straw Hat', slot: 'helmet', rarity: 'common', levelReq: 12, artKey: 'helmet', source: 'Forest Drop', stats: { def: 2, hp: 20, atk: 5 }, lore: 'A promise made to a red-haired pirate. Treasure it.' },
 
-        // === RARE HELMETS ===
-        { id: 'h_mage_hood', name: 'Mage Hood', slot: 'helmet', rarity: 'rare', levelReq: 20, artKey: 'helmet', source: 'Elemental Drop', stats: { def: 8, magic: 20, hp: 25 }, lore: 'Enhances magical focus.' },
-        { id: 'h_horned_helm', name: 'Horned Helm', slot: 'helmet', rarity: 'rare', levelReq: 30, artKey: 'helmet', source: 'Demon Drop', stats: { def: 15, hp: 40, atk: 8 }, lore: 'Demonic horns adorn the crown.' },
+        // =====================================================================
+        // RARE HELMETS
+        // =====================================================================
+        { id: 'h_winged_helm', name: 'Winged Helmet', slot: 'helmet', rarity: 'rare', levelReq: 20, artKey: 'helmet', source: 'Sky Drop', stats: { def: 8, magic: 20, hp: 25 }, lore: 'Helmet of the Valkyries. The wings are purely decorative.' },
+        { id: 'h_helm_awe', name: 'Helm of Awe', slot: 'helmet', rarity: 'rare', levelReq: 30, artKey: 'helmet', source: 'Demon Drop', stats: { def: 15, hp: 40, atk: 8 }, lore: 'The Aegishjalmr. Viking rune magic strikes fear into enemies.' },
 
-        // === EPIC HELMETS ===
-        { id: 'h_dragon_crown', name: 'Dragon Crown', slot: 'helmet', rarity: 'epic', levelReq: 50, artKey: 'helmet', source: 'Dragon Drop', stats: { def: 30, hp: 80, critRate: 0.04 }, lore: 'Crown of the dragon lords.' },
-        { id: 'h_void_visor', name: 'Void Visor', slot: 'helmet', rarity: 'epic', levelReq: 65, artKey: 'helmet', source: 'Void Drop', stats: { def: 35, hp: 60, magic: 30, critDmg: 0.15 }, lore: 'See through the veil of reality.' },
+        // =====================================================================
+        // EPIC HELMETS
+        // =====================================================================
+        { id: 'h_helm_darkness', name: 'Helm of Darkness', slot: 'helmet', rarity: 'epic', levelReq: 50, artKey: 'helmet', source: 'Void Drop', stats: { def: 30, hp: 80, critRate: 0.04 }, lore: 'Forged by Cyclopes for Hades. Renders the wearer invisible.' },
+        { id: 'h_sauron_crown', name: 'Iron Crown', slot: 'helmet', rarity: 'epic', levelReq: 65, artKey: 'helmet', source: 'Chaos Drop', stats: { def: 35, hp: 60, magic: 30, critDmg: 0.15 }, lore: 'Three Silmarils once adorned it. A Dark Lord\'s regalia.' },
 
-        // === LEGENDARY HELMETS ===
-        { id: 'h_crown_kings', name: 'Crown of Kings', slot: 'helmet', rarity: 'legendary', levelReq: 100, artKey: 'helmet', source: 'Divine Drop', stats: { def: 70, hp: 150, atk: 25, magic: 25, critRate: 0.05 }, special: 'Royal decree', lore: 'Worn by the sovereigns of legend.' },
+        // =====================================================================
+        // LEGENDARY HELMETS
+        // =====================================================================
+        { id: 'h_crown_baratheon', name: 'Crown of the Stag', slot: 'helmet', rarity: 'legendary', levelReq: 100, artKey: 'helmet', source: 'Divine Drop', stats: { def: 70, hp: 150, atk: 25, magic: 25, critRate: 0.05 }, special: 'Royal decree', lore: 'The crown is heavy, the throne heavier. Ours is the Fury.' },
 
-        // === MYTHICAL HELMETS ===
-        { id: 'h_omniscient', name: 'Helm of Omniscience', slot: 'helmet', rarity: 'mythical', levelReq: 200, artKey: 'helmet', source: 'Infinity Drop', stats: { def: 150, hp: 300, atk: 40, magic: 80, critRate: 0.08, critDmg: 0.4 }, special: 'All-seeing', lore: 'The wearer perceives all possible futures.' },
+        // =====================================================================
+        // MYTHICAL HELMETS
+        // =====================================================================
+        { id: 'h_mask_majora', name: 'Majora\'s Mask', slot: 'helmet', rarity: 'mythical', levelReq: 200, artKey: 'helmet', source: 'Infinity Drop', stats: { def: 150, hp: 300, atk: 40, magic: 80, critRate: 0.08, critDmg: 0.4 }, special: 'Moon call', lore: 'Dawn of the Final Day. 24 hours remain.' },
 
-        // === COMMON ACCESSORIES ===
-        { id: 'ac_wooden_ring', name: 'Wooden Ring', slot: 'accessory', rarity: 'common', levelReq: 1, artKey: 'ring', source: 'Forest Drop', stats: { hp: 10 }, lore: 'A carved wooden trinket.' },
-        { id: 'ac_copper_amulet', name: 'Copper Amulet', slot: 'accessory', rarity: 'common', levelReq: 5, artKey: 'amulet', source: 'Cave Drop', stats: { magic: 3 }, lore: 'Faintly magical.' },
-        { id: 'ac_bone_charm', name: 'Bone Charm', slot: 'accessory', rarity: 'common', levelReq: 10, artKey: 'amulet', source: 'Skeleton Drop', stats: { atk: 3, critRate: 0.01 }, lore: 'A grim good-luck charm.' },
+        // =====================================================================
+        // COMMON ACCESSORIES
+        // =====================================================================
+        { id: 'ac_rupee_ring', name: 'Green Rupee Ring', slot: 'accessory', rarity: 'common', levelReq: 1, artKey: 'ring', source: 'Forest Drop', stats: { hp: 10 }, lore: 'A ring set with a green crystal. Worth about one rupee.' },
+        { id: 'ac_pokeball', name: 'Amulet Coin', slot: 'accessory', rarity: 'common', levelReq: 5, artKey: 'amulet', source: 'Forest Drop', stats: { magic: 3 }, lore: 'An item to be held. It doubles prize money from battles.' },
+        { id: 'ac_estus_charm', name: 'Undead Charm', slot: 'accessory', rarity: 'common', levelReq: 10, artKey: 'amulet', source: 'Skeleton Drop', stats: { atk: 3, critRate: 0.01 }, lore: 'A warm orange glow. Praise the Sun!' },
 
-        // === RARE ACCESSORIES ===
-        { id: 'ac_ruby_ring', name: 'Ruby Ring', slot: 'accessory', rarity: 'rare', levelReq: 20, artKey: 'ring', source: 'Cave Drop', stats: { atk: 12, critRate: 0.03 }, lore: 'A blood-red gemstone.' },
-        { id: 'ac_wind_pendant', name: 'Wind Pendant', slot: 'accessory', rarity: 'rare', levelReq: 25, artKey: 'amulet', source: 'Sky Drop', stats: { spd: 0.15, critRate: 0.02 }, lore: 'Hums with captured breezes.' },
-        { id: 'ac_life_stone', name: 'Life Stone', slot: 'accessory', rarity: 'rare', levelReq: 30, artKey: 'amulet', source: 'Golem Drop', stats: { hp: 60, def: 8 }, lore: 'Pulses with vital energy.' },
+        // =====================================================================
+        // RARE ACCESSORIES
+        // =====================================================================
+        { id: 'ac_ring_power', name: 'Ring of Power', slot: 'accessory', rarity: 'rare', levelReq: 20, artKey: 'ring', source: 'Cave Drop', stats: { atk: 12, critRate: 0.03 }, lore: 'One Ring to rule them all. You feel its pull.' },
+        { id: 'ac_green_lantern', name: 'Power Ring', slot: 'accessory', rarity: 'rare', levelReq: 25, artKey: 'ring', source: 'Sky Drop', stats: { magic: 15, spd: 0.15, critRate: 0.02 }, lore: 'In brightest day, in blackest night. Will is the source of its power.' },
+        { id: 'ac_triforce_shard', name: 'Triforce Shard', slot: 'accessory', rarity: 'rare', levelReq: 30, artKey: 'amulet', source: 'Divine Drop', stats: { hp: 60, def: 8 }, lore: 'A fragment of golden power left by the goddesses.' },
 
-        // === EPIC ACCESSORIES ===
-        { id: 'ac_dragon_eye', name: 'Dragon Eye Ring', slot: 'accessory', rarity: 'epic', levelReq: 50, artKey: 'ring', source: 'Dragon Drop', stats: { atk: 25, magic: 25, critRate: 0.05 }, lore: 'The dragon still watches through it.' },
-        { id: 'ac_shadow_cloak_pin', name: 'Shadow Brooch', slot: 'accessory', rarity: 'epic', levelReq: 55, artKey: 'amulet', source: 'Wraith Drop', stats: { spd: 0.25, critRate: 0.06, critDmg: 0.2 }, lore: 'Pins shadows to the soul.' },
-        { id: 'ac_titan_belt', name: 'Titan Belt', slot: 'accessory', rarity: 'epic', levelReq: 70, artKey: 'ring', source: 'Titan Drop', stats: { hp: 120, def: 25, atk: 20 }, lore: 'Grants the strength of giants.' },
+        // =====================================================================
+        // EPIC ACCESSORIES
+        // =====================================================================
+        { id: 'ac_sharingan', name: 'Sharingan Eye', slot: 'accessory', rarity: 'epic', levelReq: 50, artKey: 'ring', source: 'Demon Drop', stats: { atk: 25, magic: 25, critRate: 0.05 }, lore: 'The Copy Wheel Eye. It sees through all jutsu.' },
+        { id: 'ac_palantir', name: 'Palantir', slot: 'accessory', rarity: 'epic', levelReq: 55, artKey: 'amulet', source: 'Void Drop', stats: { magic: 40, spd: 0.25, critDmg: 0.2 }, lore: 'The Seeing Stone. Gaze into it, but know it gazes back.' },
+        { id: 'ac_gravity_belt', name: 'Gravity Belt', slot: 'accessory', rarity: 'epic', levelReq: 70, artKey: 'ring', source: 'Titan Drop', stats: { hp: 120, def: 25, atk: 20 }, lore: 'Saiyan training gear. Increases gravity a hundredfold.' },
 
-        // === LEGENDARY ACCESSORIES ===
-        { id: 'ac_infinity_band', name: 'Infinity Band', slot: 'accessory', rarity: 'legendary', levelReq: 100, artKey: 'ring', source: 'Infinity Drop', stats: { atk: 50, magic: 50, spd: 0.2, critRate: 0.08, critDmg: 0.3 }, special: 'Infinite power', lore: 'A ring with no beginning or end.' },
-        { id: 'ac_soul_pendant', name: 'Soul Pendant', slot: 'accessory', rarity: 'legendary', levelReq: 120, artKey: 'amulet', source: 'Divine Drop', stats: { hp: 200, def: 40, magic: 60 }, special: 'Soul link', lore: 'Contains a fragment of a departed hero.' },
+        // =====================================================================
+        // LEGENDARY ACCESSORIES
+        // =====================================================================
+        { id: 'ac_one_ring', name: 'The One Ring', slot: 'accessory', rarity: 'legendary', levelReq: 100, artKey: 'ring', source: 'Infinity Drop', stats: { atk: 50, magic: 50, spd: 0.2, critRate: 0.08, critDmg: 0.3 }, special: 'Invisibility', lore: 'Ash nazg durbatuluk. It wants to be found.' },
+        { id: 'ac_eye_agamotto', name: 'Eye of Agamotto', slot: 'accessory', rarity: 'legendary', levelReq: 120, artKey: 'amulet', source: 'Celestial Drop', stats: { hp: 200, def: 40, magic: 60 }, special: 'Time loop', lore: 'The Time Stone rests within. Dormammu, I\'ve come to bargain.' },
 
-        // === MYTHICAL ACCESSORIES ===
-        { id: 'ac_cosmic_sigil', name: 'Cosmic Sigil', slot: 'accessory', rarity: 'mythical', levelReq: 200, artKey: 'ring', source: 'Infinity Drop', stats: { atk: 100, magic: 100, spd: 0.3, critRate: 0.10, critDmg: 0.5, hp: 200 }, special: 'Cosmic power', lore: 'Contains the essence of a dying star.' },
+        // =====================================================================
+        // MYTHICAL ACCESSORIES
+        // =====================================================================
+        { id: 'ac_super_dragonball', name: 'Super Dragon Ball', slot: 'accessory', rarity: 'mythical', levelReq: 200, artKey: 'ring', source: 'Infinity Drop', stats: { atk: 100, magic: 100, spd: 0.3, critRate: 0.10, critDmg: 0.5, hp: 200 }, special: 'Wish granted', lore: 'Planet-sized orbs scattered across universes. Any wish, no limits.' },
 
-        // === COMMON SPECIALS ===
-        { id: 'sp_lucky_coin', name: 'Lucky Coin', slot: 'special', rarity: 'common', levelReq: 1, artKey: 'trinket', source: 'Any Drop', stats: { critRate: 0.01 }, lore: 'Heads you win.' },
-        { id: 'sp_power_stone', name: 'Power Stone', slot: 'special', rarity: 'common', levelReq: 8, artKey: 'trinket', source: 'Golem Drop', stats: { atk: 5 }, lore: 'Radiates raw power.' },
+        // =====================================================================
+        // COMMON SPECIALS
+        // =====================================================================
+        { id: 'sp_navi_fairy', name: 'Navi', slot: 'special', rarity: 'common', levelReq: 1, artKey: 'trinket', source: 'Forest Drop', stats: { critRate: 0.01 }, lore: 'Hey! Listen! ...Hey! Hey! Listen!' },
+        { id: 'sp_senzu_bean', name: 'Senzu Bean', slot: 'special', rarity: 'common', levelReq: 8, artKey: 'trinket', source: 'Forest Drop', stats: { hp: 15, atk: 3 }, lore: 'Restores all vitality. Korin grows them on his tower.' },
 
-        // === RARE SPECIALS ===
-        { id: 'sp_demon_heart', name: 'Demon Heart', slot: 'special', rarity: 'rare', levelReq: 25, artKey: 'trinket', source: 'Demon Drop', stats: { atk: 15, critDmg: 0.1 }, lore: 'Still beating.' },
-        { id: 'sp_fairy_dust', name: 'Fairy Dust', slot: 'special', rarity: 'rare', levelReq: 30, artKey: 'trinket', source: 'Forest Drop', stats: { magic: 20, spd: 0.1 }, lore: 'Sparkles with enchantment.' },
+        // =====================================================================
+        // RARE SPECIALS
+        // =====================================================================
+        { id: 'sp_death_note', name: 'Death Note', slot: 'special', rarity: 'rare', levelReq: 25, artKey: 'trinket', source: 'Wraith Drop', stats: { atk: 15, critDmg: 0.1 }, lore: 'The human whose name is written in this note shall die.' },
+        { id: 'sp_philosophers_stone', name: 'Philosopher\'s Stone', slot: 'special', rarity: 'rare', levelReq: 30, artKey: 'trinket', source: 'Cave Drop', stats: { magic: 20, spd: 0.1 }, lore: 'Equivalent exchange... except when it isn\'t.' },
 
-        // === EPIC SPECIALS ===
-        { id: 'sp_void_crystal', name: 'Void Crystal', slot: 'special', rarity: 'epic', levelReq: 55, artKey: 'trinket', source: 'Void Drop', stats: { magic: 40, critDmg: 0.25 }, lore: 'A shard of the void.' },
-        { id: 'sp_phoenix_feather', name: 'Phoenix Feather', slot: 'special', rarity: 'epic', levelReq: 60, artKey: 'trinket', source: 'Sky Drop', stats: { hp: 100, atk: 20, magic: 20 }, lore: 'Burns with eternal flame.' },
+        // =====================================================================
+        // EPIC SPECIALS
+        // =====================================================================
+        { id: 'sp_tesseract', name: 'Tesseract', slot: 'special', rarity: 'epic', levelReq: 55, artKey: 'trinket', source: 'Void Drop', stats: { magic: 40, critDmg: 0.25 }, lore: 'The Space Stone encased in a cosmic cube. A doorway to anywhere.' },
+        { id: 'sp_phoenix_down', name: 'Phoenix Down', slot: 'special', rarity: 'epic', levelReq: 60, artKey: 'trinket', source: 'Sky Drop', stats: { hp: 100, atk: 20, magic: 20 }, lore: 'A feather of the Phoenix. Revives the fallen.' },
 
-        // === LEGENDARY SPECIALS ===
-        { id: 'sp_world_seed', name: 'World Seed', slot: 'special', rarity: 'legendary', levelReq: 100, artKey: 'trinket', source: 'Celestial Drop', stats: { hp: 150, atk: 40, def: 30, magic: 40 }, special: 'Life bloom', lore: 'The seed from which a world could grow.' },
+        // =====================================================================
+        // LEGENDARY SPECIALS
+        // =====================================================================
+        { id: 'sp_hogyoku', name: 'Hogyoku', slot: 'special', rarity: 'legendary', levelReq: 100, artKey: 'trinket', source: 'Celestial Drop', stats: { hp: 150, atk: 40, def: 30, magic: 40 }, special: 'Heart\'s desire', lore: 'The Crumbling Orb. It materializes the hearts of those around it.' },
 
-        // === MYTHICAL SPECIALS ===
-        { id: 'sp_primordial_core', name: 'Primordial Core', slot: 'special', rarity: 'mythical', levelReq: 200, artKey: 'trinket', source: 'Infinity Drop', stats: { hp: 300, atk: 80, def: 50, magic: 80, spd: 0.2, critRate: 0.05, critDmg: 0.3 }, special: 'Genesis force', lore: 'The heart of creation itself.' }
+        // =====================================================================
+        // MYTHICAL SPECIALS
+        // =====================================================================
+        { id: 'sp_holy_grail', name: 'Holy Grail', slot: 'special', rarity: 'mythical', levelReq: 200, artKey: 'trinket', source: 'Infinity Drop', stats: { hp: 300, atk: 80, def: 50, magic: 80, spd: 0.2, critRate: 0.05, critDmg: 0.3 }, special: 'Wish upon the Grail', lore: 'The cup of Christ. Seven Servants fight to claim its miracle.' }
     ],
 
     getById(id) {
