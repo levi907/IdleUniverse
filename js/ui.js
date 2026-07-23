@@ -15,6 +15,17 @@ function init() {
     setupSkills();
     setupShop();
     setupLootPopup();
+    setupSummon();
+
+    // Pre-load some items for demo if inventory is empty
+    if (game.inventory.length === 0 && game.equipment.weapon === null) {
+        game.inventory.push({ ...ALL_ITEMS.find(i => i.id === 'flamebrand') });
+        game.inventory.push({ ...ALL_ITEMS.find(i => i.id === 'mithril_coat') });
+        game.inventory.push({ ...ALL_ITEMS.find(i => i.id === 'pendant_of_wisdom') });
+        game.inventory.push({ ...ALL_ITEMS.find(i => i.id === 'iron_longsword') });
+        game.inventory.push({ ...ALL_ITEMS.find(i => i.id === 'cloak_of_elvenkind') });
+        game.equipItem(0); // equip flamebrand
+    }
 
     // Game loop
     requestAnimationFrame(gameLoop);
@@ -97,6 +108,7 @@ function updateUI() {
     if (activeTab === 'hero') updateHeroTab();
     else if (activeTab === 'equipment') updateEquipmentTab();
     else if (activeTab === 'skills') updateSkillsTab();
+    else if (activeTab === 'summon') {} // static content
     else if (activeTab === 'prestige') updatePrestigeTab();
     else if (activeTab === 'shop') updateShopTab();
 }
@@ -398,6 +410,46 @@ window.showLootPopup = function(item) {
     `;
     popup.classList.remove('hidden');
 };
+
+// === SUMMON / GACHA ===
+function setupSummon() {
+    document.getElementById('summon-1x').addEventListener('click', () => doSummon(1));
+    document.getElementById('summon-10x').addEventListener('click', () => doSummon(10));
+}
+
+function doSummon(count) {
+    const cost = count === 1 ? 5 : 45;
+    if (game.resources.gems < cost) {
+        game.showToast('Not enough gems!');
+        return;
+    }
+    game.resources.gems -= cost;
+    const results = [];
+    for (let i = 0; i < count; i++) {
+        const item = getRandomDrop(Math.max(1, game.stage));
+        results.push(item);
+        if (game.inventory.length < game.maxInventory) {
+            game.inventory.push(item);
+        }
+    }
+    showSummonResults(results);
+}
+
+function showSummonResults(items) {
+    const container = document.getElementById('summon-results');
+    container.innerHTML = '';
+    items.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'summon-result-item';
+        div.style.borderColor = RARITY[item.rarity].color;
+        div.style.animationDelay = (idx * 0.08) + 's';
+        div.innerHTML = `
+            <div class="summon-result-icon">${getItemSVG(item)}</div>
+            <div class="summon-result-name" style="color:${RARITY[item.rarity].color}">${item.name}</div>
+        `;
+        container.appendChild(div);
+    });
+}
 
 // === START ===
 document.addEventListener('DOMContentLoaded', init);

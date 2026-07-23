@@ -60,11 +60,12 @@ html, body {
     align-items: center;
     justify-content: space-between;
     padding: 6px 12px;
-    background: linear-gradient(180deg, #1a1a3e 0%, #12122a 100%);
-    border-bottom: 1px solid var(--border-color);
+    background: linear-gradient(180deg, #18183d 0%, #0e0e28 100%);
+    border-bottom: 1px solid rgba(100,80,200,0.25);
     height: var(--top-bar-height);
     flex-shrink: 0;
     z-index: 10;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4);
 }
 
 .resource {
@@ -125,8 +126,27 @@ html, body {
 #battle-bg {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, #0d1b2a 0%, #1b2838 50%, #2a1a1a 100%);
+    background: linear-gradient(180deg, #0a0a2e 0%, #1a1040 40%, #2a1535 70%, #1a0a20 100%);
     z-index: 0;
+    overflow: hidden;
+}
+
+#battle-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 80%, rgba(100,50,255,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 20%, rgba(255,100,150,0.06) 0%, transparent 50%);
+}
+
+#battle-bg::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: linear-gradient(0deg, rgba(0,0,0,0.3) 0%, transparent 100%);
 }
 
 #hero-section, #enemy-section {
@@ -139,23 +159,25 @@ html, body {
 }
 
 .character-sprite {
-    width: 100px;
-    height: 120px;
-    border-radius: 8px;
+    width: 110px;
+    height: 130px;
+    border-radius: 12px;
     overflow: hidden;
     position: relative;
 }
 
 #hero-sprite {
-    background: var(--bg-card);
+    background: linear-gradient(180deg, rgba(74,158,255,0.1) 0%, rgba(20,20,60,0.8) 100%);
     border: 2px solid var(--accent-blue);
-    box-shadow: 0 0 15px rgba(74, 158, 255, 0.3);
+    box-shadow: 0 0 20px rgba(74, 158, 255, 0.4), inset 0 0 15px rgba(74, 158, 255, 0.1);
+    border-radius: 12px;
 }
 
 #enemy-sprite {
-    background: var(--bg-card);
+    background: linear-gradient(180deg, rgba(231,76,60,0.1) 0%, rgba(40,10,10,0.8) 100%);
     border: 2px solid var(--accent-red);
-    box-shadow: 0 0 15px rgba(231, 76, 60, 0.3);
+    box-shadow: 0 0 20px rgba(231, 76, 60, 0.4), inset 0 0 15px rgba(231, 76, 60, 0.1);
+    border-radius: 12px;
 }
 
 #hero-level {
@@ -194,13 +216,15 @@ html, body {
 }
 
 .hero-hp {
-    background: linear-gradient(90deg, #2ecc71, #27ae60);
+    background: linear-gradient(90deg, #00e676, #00c853, #76ff03);
     width: 100%;
+    box-shadow: 0 0 8px rgba(0,230,118,0.4);
 }
 
 .enemy-hp {
-    background: linear-gradient(90deg, #e74c3c, #c0392b);
+    background: linear-gradient(90deg, #ff1744, #d50000, #ff5252);
     width: 100%;
+    box-shadow: 0 0 8px rgba(255,23,68,0.4);
 }
 
 .hp-text {
@@ -310,9 +334,10 @@ html, body {
     align-items: center;
     padding: 10px 12px;
     margin-bottom: 6px;
-    background: var(--bg-card);
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
+    background: linear-gradient(135deg, rgba(30,30,70,0.9) 0%, rgba(20,20,50,0.95) 100%);
+    border-radius: 10px;
+    border: 1px solid rgba(100,100,200,0.2);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
 }
 
 .stat-label {
@@ -330,16 +355,17 @@ html, body {
 
 .upgrade-btn {
     padding: 6px 14px;
-    background: linear-gradient(180deg, #2ecc71, #27ae60);
+    background: linear-gradient(180deg, #6c63ff, #4a42d4);
     color: white;
-    border: none;
-    border-radius: 6px;
+    border: 1px solid rgba(130,120,255,0.4);
+    border-radius: 8px;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 4px;
+    box-shadow: 0 2px 8px rgba(108,99,255,0.3);
 }
 
 .upgrade-btn:active {
@@ -692,11 +718,12 @@ html, body {
 #bottom-nav {
     display: flex;
     align-items: stretch;
-    background: linear-gradient(0deg, #0a0a1a 0%, #12122a 100%);
-    border-top: 1px solid var(--border-color);
+    background: linear-gradient(0deg, #080818 0%, #10102a 100%);
+    border-top: 1px solid rgba(100,80,200,0.3);
     height: var(--nav-height);
     flex-shrink: 0;
     z-index: 10;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.5);
 }
 
 .nav-btn {
